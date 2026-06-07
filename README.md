@@ -6,8 +6,6 @@
 
 **Crypto portfolio tracking, tax accounting, and security auditing directly in Google Sheets and Excel.**
 
----
-
 ## 🚀 Quick Start
 
 ### 1. Get API Key (30 seconds)
@@ -22,8 +20,6 @@ Visit [goldrush.dev/dashboard](https://goldrush.dev/dashboard) → Copy free API
 =GR_BALANCES("eth-mainnet", "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045", "USD")
 ```
 **See Vitalik's holdings instantly!**
-
----
 
 ## 9 Powerful Formulas
 
@@ -55,8 +51,6 @@ Visit [goldrush.dev/dashboard](https://goldrush.dev/dashboard) → Copy free API
 =GR_TX_SUMMARY("eth-mainnet", "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045")
 ```
 
----
-
 ## Use Cases
 
 ### 💰 Individual Traders
@@ -87,8 +81,6 @@ Analyze multi-chain activity and patterns
 =GR_TRANSACTIONS("eth-mainnet", "ADDRESS", 0)
 ```
 
----
-
 ## Installation Guide
 
 ### Google Sheets
@@ -112,8 +104,6 @@ Analyze multi-chain activity and patterns
 
 **Manual Setup** → [See docs/SETUP_EXCEL.md](docs/SETUP_EXCEL.md)
 
----
-
 ## API Pricing
 
 | Plan | Calls/Month | Cost | Best For |
@@ -123,8 +113,6 @@ Analyze multi-chain activity and patterns
 | **Enterprise** | Unlimited | Custom | Institutions |
 
 [View full pricing](https://goldrush.dev/pricing)
-
----
 
 ## Features
 
@@ -136,8 +124,6 @@ Analyze multi-chain activity and patterns
 ✅ **Mobile Responsive** - Works on tablets and phones  
 ✅ **Enterprise Grade** - SOC 2 compliant, secure storage  
 ✅ **No Coding** - Just paste formulas into cells  
-
----
 
 ## Documentation
 
@@ -153,8 +139,6 @@ Analyze multi-chain activity and patterns
 | [Competitive Analysis](docs/COMPETITIVE_ANALYSIS.md) | How we compare |
 | [UX Audit Report](docs/UX_AUDIT_REPORT.md) | Full UX analysis |
 
----
-
 ## Troubleshooting
 
 **"API key not configured"**
@@ -169,9 +153,7 @@ Analyze multi-chain activity and patterns
 **"Rate limited"**
 → You've hit your plan limit. Wait 60 seconds or upgrade.
 
-📖 **Full troubleshooting** → [docs/QUICK_START_TESTING.md](docs/QUICK_START_TESTING.md)
-
----
+**Full troubleshooting** → [docs/QUICK_START_TESTING.md](docs/QUICK_START_TESTING.md)
 
 ## Architecture
 
@@ -193,21 +175,15 @@ Return to Sheet
 
 **Tech**: Google Apps Script + JavaScript + GoldRush API
 
----
-
 ## Support
 
-- 📧 **Email**: support@covalenthq.com
-- 💬 **Discord**: [Join Community](https://discord.gg/covalent)
-- 🐛 **Issues**: [GitHub Issues](https://github.com/dinxsh/goldrush-sheets/issues)
-- 📖 **API Docs**: [goldrush.dev/docs](https://goldrush.dev/docs)
-
----
+- **Email**: support@covalenthq.com
+- **Discord**: [Join Community](https://discord.gg/covalent)
+- **Issues**: [GitHub Issues](https://github.com/dinxsh/goldrush-sheets/issues)
+- **API Docs**: [goldrush.dev/docs](https://goldrush.dev/docs)
 
 ## License
 
 MIT License - See [LICENSE](LICENSE) for details
 
----
-
-Built by [Covalent](https://www.covalenthq.com/) • Powered by [GoldRush API](https://goldrush.dev/)
+Powered by [GoldRush API](https://goldrush.dev/)
