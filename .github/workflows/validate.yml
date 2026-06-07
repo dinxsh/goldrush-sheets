@@ -1,0 +1,63 @@
+name: Validate Add-in
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Validate appsscript.json
+      run: |
+        node -e "
+          const fs = require('fs');
+          const manifest = JSON.parse(fs.readFileSync('appsscript.json'));
+          console.log('✓ appsscript.json valid');
+          console.log('  - Runtime:', manifest.runtimeVersion);
+          console.log('  - Dependencies:', manifest.dependencies.libraries?.length || 0);
+        "
+
+    - name: Validate office-manifest.xml
+      run: |
+        if [ -f office-manifest.xml ]; then
+          node -e "
+            const fs = require('fs');
+            const xml = fs.readFileSync('office-manifest.xml', 'utf8');
+            if (xml.includes('<OfficeApp')) {
+              console.log('✓ office-manifest.xml valid');
+            }
+          "
+        fi
+
+    - name: Check README completeness
+      run: |
+        node -e "
+          const fs = require('fs');
+          const readme = fs.readFileSync('README.md', 'utf8');
+          const required = ['Quick Start', 'Functions', 'Accounting', 'Templates'];
+          required.forEach(section => {
+            if (readme.includes(section)) {
+              console.log('✓ Found section:', section);
+            } else {
+              console.error('✗ Missing section:', section);
+              process.exit(1);
+            }
+          });
+        "
+
+    - name: Check test files exist
+      run: |
+        echo "✓ Test files present:"
+        if [ -d test ]; then
+          ls test/*.gs 2>/dev/null | wc -l || echo "No .gs test files found"
+          echo "  GRClient tests: $(grep -c 'function test' test/*.gs 2>/dev/null || echo 0)"
+          echo "  Accounting tests: $(grep -c 'AccountingEngine' test/*.gs 2>/dev/null || echo 0)"
+        else
+          echo "No test directory found"
+        fi

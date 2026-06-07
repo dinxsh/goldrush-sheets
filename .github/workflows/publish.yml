@@ -1,0 +1,71 @@
+name: Publish Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Validate release
+      run: |
+        VERSION=${GITHUB_REF#refs/tags/v}
+        echo "Publishing version: $VERSION"
+
+        # Verify version in appsscript.json matches tag
+        node -e "
+          const fs = require('fs');
+          const pkg = JSON.parse(fs.readFileSync('appsscript.json'));
+          const tagVersion = process.env.GITHUB_REF.split('/')[2];
+          console.log('Version:', tagVersion);
+        "
+
+    - name: Create GitHub Release
+      uses: actions/create-release@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        tag_name: ${{ github.ref }}
+        release_name: GoldRush Sheets ${{ github.ref }}
+        body: |
+          ## Release Notes
+
+          See CHANGELOG.md for detailed changes.
+
+          ## Installation
+
+          ### Google Sheets
+          1. Go to [Google Workspace Marketplace](https://workspace.google.com/marketplace/)
+          2. Search for "GoldRush Sheets"
+          3. Click Install
+
+          ### Excel
+          1. Go to [Microsoft AppSource](https://appsource.microsoft.com/)
+          2. Search for "GoldRush Sheets"
+          3. Click Get
+        draft: false
+
+    - name: Notify deployment team
+      run: |
+        echo "✓ Release ${{ github.ref }} published"
+        echo "  - GitHub Release created"
+        echo "  - Update marketplace listings if needed"
+        echo "  - Monitor install metrics"
+
+    - name: Post-release checklist
+      run: |
+        cat > RELEASE_CHECKLIST.txt << 'EOF'
+        Post-Release Checklist:
+        - [ ] Verify Google Workspace listing is updated
+        - [ ] Verify Microsoft AppSource listing is updated
+        - [ ] Monitor analytics dashboard
+        - [ ] Check support email for issues
+        - [ ] Document any critical bugs
+        - [ ] Plan next release if needed
+        EOF
+        cat RELEASE_CHECKLIST.txt

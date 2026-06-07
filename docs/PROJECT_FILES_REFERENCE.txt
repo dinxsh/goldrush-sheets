@@ -1,0 +1,113 @@
+===============================================================================
+GoldRush Sheets - Complete Project File Reference
+Generated: June 4, 2026
+===============================================================================
+
+CORE FUNCTIONALITY FILES:
+========================
+
+Google Apps Script (Sheets):
+  src/GRClient.gs              - GoldRush API client with CSV support
+  src/AccountingEngine.gs      - ACB, realized/unrealized gains calculations
+  src/CacheManager.gs          - Client-side caching with TTL
+  src/AuthManager.gs           - Settings dialog and API key management
+  src/Functions.gs             - 8 custom functions (GR_BALANCES, etc.)
+  src/ChainManager.gs          - Dynamic chain discovery (100+ chains)
+  src/ExtendedEndpoints.gs     - NFTs, pricing, approvals, chain listing
+  src/Multichain.gs            - Cross-chain aggregation & deduplication
+
+Excel Support (Office.js):
+  excel/taskpane.html          - Settings UI for Excel
+  excel/functions.json         - Excel custom function metadata
+  excel/ExcelAdapter.js        - Office.js integration
+
+Manifests:
+  appsscript.json              - Google Apps Script manifest
+  office-manifest.xml          - Excel add-in manifest
+
+DOCUMENTATION:
+===============
+
+User Guides:
+  README.md                    - Quick start, functions reference, templates
+  ACCOUNTING_SETUP.md          - How to set up accounting & tax tracking
+  DEPLOYMENT.md                - Internal deployment procedures
+
+Developer Guides:
+  DEVELOPMENT.md               - Development setup, testing, architecture
+
+Marketplace & Release:
+  MARKETPLACE_LISTING.md       - Google Workspace + Microsoft AppSource guide
+  CHANGELOG.md                 - Version history and roadmap
+  TASK_14_COMPLETION.md        - Task 14 completion report
+
+TEST FILES:
+===========
+
+  test/GRClient.test.gs        - API client unit tests
+  test/AccountingEngine.test.gs - Accounting engine tests
+  test/Integration.test.gs     - End-to-end integration tests
+  test/ChainManager.test.gs    - Chain discovery tests
+  test/ExtendedEndpoints.test.gs - NFT/pricing/approval tests
+  test/Multichain.test.gs      - Multichain aggregation tests
+
+TEMPLATES:
+==========
+
+Built-in templates (created via menu):
+  QuickStart               - Single-wallet quick overview
+  Treasury Dashboard       - Multichain holdings aggregation
+  Accounting (Full)        - Complete tax tracking setup
+
+TEMPLATES SOURCE:
+  templates/            - Template generator scripts
+
+CI/CD WORKFLOWS:
+================
+
+  .github/workflows/validate.yml  - Pre-submission validation
+  .github/workflows/publish.yml   - Release automation
+
+KEY FEATURES BY TASK:
+====================
+
+Task 1:  appsscript.json, office-manifest.xml
+Task 2:  GRClient.gs with CSV parsing
+Task 3:  AccountingEngine.gs (ACB, gains, PnL)
+Task 4:  CacheManager.gs with TTL
+Task 5:  AuthManager.gs, Settings dialog
+Task 6:  8 Custom functions (GR_BALANCES, GR_TRANSACTIONS, GR_PORTFOLIO,
+         GR_TRANSFERS, GR_NFTS, GR_PRICE, GR_APPROVALS, GR_CHAINS)
+Task 7:  PnL template, accounting formulas
+Task 8:  50+ integration tests, documentation
+Task 9:  Extended endpoints (NFTs, pricing, approvals, chains)
+Task 10: ChainManager.gs, 100+ blockchain support
+Task 11: Multichain.gs, deduplication, aggregation
+Task 12: Excel support (Office.js, taskpane, gateway)
+Task 13: 3 built-in templates (QuickStart, Treasury, Accounting)
+Task 14: Marketplace guides, CI/CD, deployment docs
+
+NEXT STEPS FOR GA LAUNCH:
+=========================
+
+1. Create marketing assets:
+   - icon-192.png (transparent background)
+   - screenshots/ (5x1280x800 PNGs)
+
+2. Submit to marketplaces:
+   - Google Workspace Marketplace (following MARKETPLACE_LISTING.md)
+   - Microsoft AppSource (following MARKETPLACE_LISTING.md)
+
+3. Monitor approval (5-10 business days)
+
+4. Launch GA with monitoring (DEPLOYMENT.md procedures)
+
+PROJECT STATUS:
+===============
+
+All 14 Tasks: COMPLETE
+MVP: PRODUCTION-READY
+GA Launch: READY
+Commit SHA: d06d381 (June 4, 2026)
+
+===============================================================================

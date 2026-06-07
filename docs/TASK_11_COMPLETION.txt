@@ -1,0 +1,129 @@
+TASK 11: MULTICHAIN TOKEN DEDUPLICATION & AGGREGATION TESTS
+============================================================
+
+COMPLETION: DONE
+
+COMMIT SHA: a7e6ebe
+
+IMPLEMENTATION SUMMARY
+======================
+
+1. Added deduplicateTokensAcrossChains() method to AccountingEngine.gs
+   - Aggregates token balances across multiple chains by symbol
+   - Normalizes token symbols to uppercase for consistency
+   - Tracks per-chain breakdown of holdings
+   - Calculates Average Cost Basis (ACB) for each token across all chains
+   - Computes unrealized gains and unrealized gain percentages
+   - Handles edge cases (empty data, missing columns, etc.)
+
+2. Added generateMultichainBreakdown() method to AccountingEngine.gs
+   - Generates a 2D array breakdown by chain for a specific token
+   - Shows balance, value, and percentage of total per chain
+   - Includes TOTAL row
+   - Returns error message if token not found
+
+3. Created comprehensive test suite in test/MultiChain.test.gs
+   - 10 test cases covering all major scenarios
+   - testDeduplicateUSDAcrossChains: Basic aggregation with 3 chains
+   - testMultichainPnLWithDifferentCosts: ACB calculation with varying purchase prices
+   - testMultichainBreakdown: Breakdown generation and verification
+   - testEmptyChainData: Edge case handling for empty data
+   - testSingleChainBehavior: Verify single-chain behavior works correctly
+   - testTokenSymbolNormalization: Lowercase/uppercase symbol handling
+   - testMultichainWithSales: Handles OUT transfers (sales)
+   - testMultipleTokensMultipleChains: Complex multi-token, multi-chain scenario
+   - testGenerateMultichainBreakdownWithMissingToken: Error handling
+   - testUnrealizedGainPercentage: Percentage calculation validation
+
+TEST COVERAGE
+=============
+- Token aggregation across 2+ chains: YES
+- ACB calculation with multiple buy prices: YES
+- Unrealized gain computation: YES
+- Single-chain behavior: YES
+- Multi-token scenarios: YES
+- Sales (OUT transfers): YES
+- Symbol normalization: YES
+- Edge cases (empty data, missing tokens): YES
+- Per-chain breakdown reporting: YES
+- Percentage calculations: YES
+
+KEY FEATURES
+============
+1. Cross-chain deduplication:
+   - Same token (USDC) on eth-mainnet, matic-mainnet, arbitrum-mainnet aggregates correctly
+   - Balance: 1000 + 500 + 750 = 2250
+   - Value: 1000 + 500 + 750 = 2250 USD
+
+2. Advanced ACB handling:
+   - Calculates weighted average cost basis across all purchases
+   - Example: Buy 1 ETH at $2000, then 0.5 at $3000, then 0.25 at $2000
+   - ACB = (2000 + 1500 + 500) / 1.75 = 2285.71
+
+3. Unrealized gain calculation:
+   - Current value - (balance * ACB) = unrealized gain
+   - Percentage gain = (unrealized gain / cost basis) * 100
+
+4. Per-chain breakdown:
+   - Shows balance and percentage of total for each chain
+   - Ready to display in spreadsheet
+
+FILES MODIFIED
+==============
+- src/AccountingEngine.gs: +90 lines (deduplicateTokensAcrossChains, generateMultichainBreakdown)
+- test/MultiChain.test.gs: +380 lines (10 test functions, assertEquals helper)
+
+USAGE EXAMPLE
+=============
+
+// In a Google Sheet:
+function testMultichainPortfolio() {
+  var balances = {
+    "eth-mainnet": [[headers...], [rows...]],
+    "matic-mainnet": [[headers...], [rows...]]
+  };
+  var transfers = {
+    "USDC": [[headers...], [rows...]],
+    "ETH": [[headers...], [rows...]]
+  };
+  
+  // Get deduplicated portfolio
+  var dedup = AccountingEngine.deduplicateTokensAcrossChains(balances, transfers);
+  
+  // Show breakdown for USDC
+  var breakdown = AccountingEngine.generateMultichainBreakdown("USDC", dedup);
+  // breakdown is a 2D array ready to spill into a sheet
+}
+
+RUNNING TESTS
+=============
+In Google Sheets Script Editor:
+1. Tools → Script Editor
+2. Run → runMultichainTests
+3. View → Logs to see test output
+
+Expected output:
+✓ testDeduplicateUSDAcrossChains passed
+✓ testMultichainPnLWithDifferentCosts passed
+✓ testMultichainBreakdown passed
+✓ testEmptyChainData passed
+✓ testSingleChainBehavior passed
+✓ testTokenSymbolNormalization passed
+✓ testMultichainWithSales passed
+✓ testMultipleTokensMultipleChains passed
+✓ testGenerateMultichainBreakdownWithMissingToken passed
+✓ testUnrealizedGainPercentage passed
+✓ All multichain tests passed!
+
+INTEGRATION WITH EXISTING CODE
+================================
+- Seamlessly integrates with existing AccountingEngine methods
+- Uses existing calculateACB() for per-token ACB calculation
+- Compatible with existing aggregateMultichainPortfolio() method
+- Can be extended for additional analytics
+
+NEXT STEPS (TASK 12+)
+=====================
+Task 12: Excel Client (Office.js Support)
+Task 13: Built-in Sheet Templates
+Task 14: Marketplace & Deployment Prep

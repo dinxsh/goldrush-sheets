@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:type="TaskPaneApp">
+  <Id>12345678-90ab-cdef-1234-567890abcdef</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>GoldRush Sheets</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="GoldRush Sheets for Excel"/>
+  <Description DefaultValue="Pull live blockchain data into Excel with accounting built in. Same functions as Google Sheets."/>
+  <Hosts>
+    <Host Name="Workbook"/>
+  </Hosts>
+  <DefaultSettings>
+    <SourceLocation resid="taskpane"/>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <Resources>
+    <bt:Urls>
+      <bt:Url id="taskpane" DefaultValue="https://goldrush-sheets.example.com/excel/taskpane.html"/>
+      <bt:Url id="commands" DefaultValue="https://goldrush-sheets.example.com/excel/functions.json"/>
+    </bt:Urls>
+    <bt:ShortStrings>
+      <bt:String id="taskpane_title" DefaultValue="GoldRush Sheets Settings"/>
+    </bt:ShortStrings>
+  </Resources>
+  <Equivalents>
+    <OfficeApp>
+      <DesktopFormFactor>
+        <GetStarted>
+          <Title resid="taskpane_title"/>
+          <Description DefaultValue="Configure your GoldRush API key to start using custom functions."/>
+          <LearnMoreUrl DefaultValue="https://docs.goldrush.dev/sheets"/>
+        </GetStarted>
+      </DesktopFormFactor>
+    </OfficeApp>
+  </Equivalents>
+</OfficeApp>

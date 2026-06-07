@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>GoldRush Sheets Settings</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <script src="taskpane.js"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      padding: 20px;
+      margin: 0;
+      background: #f5f5f5;
+    }
+    .container {
+      max-width: 400px;
+      margin: 0 auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-top: 0;
+      color: #333;
+      font-size: 18px;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+      color: #555;
+      font-size: 13px;
+    }
+    input[type="password"],
+    input[type="text"] {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 13px;
+      box-sizing: border-box;
+    }
+    input:focus {
+      outline: none;
+      border-color: #4285F4;
+      box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.1);
+    }
+    .hint {
+      font-size: 12px;
+      color: #999;
+      margin-top: 4px;
+    }
+    button {
+      padding: 8px 16px;
+      background: #4285F4;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+      width: 100%;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #3367D6;
+    }
+    button.secondary {
+      background: #f0f0f0;
+      color: #333;
+    }
+    button.secondary:hover {
+      background: #e0e0e0;
+    }
+    .divider {
+      height: 1px;
+      background: #eee;
+      margin: 20px 0;
+    }
+    .info {
+      background: #f0f8ff;
+      border-left: 3px solid #4285F4;
+      padding: 10px;
+      margin: 15px 0;
+      font-size: 12px;
+      color: #555;
+      border-radius: 2px;
+    }
+    .status {
+      padding: 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      margin-bottom: 15px;
+      display: none;
+    }
+    .status.success {
+      background: #f0f8f0;
+      color: #2d7a3e;
+      border: 1px solid #c8e6c9;
+      display: block;
+    }
+    .status.error {
+      background: #fdf0f0;
+      color: #8b2e2e;
+      border: 1px solid #ffcccc;
+      display: block;
+    }
+    .code {
+      background: #f5f5f5;
+      padding: 2px 4px;
+      border-radius: 2px;
+      font-family: monospace;
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>GoldRush Sheets Settings</h2>
+
+    <div id="status" class="status"></div>
+
+    <div class="form-group">
+      <label for="apiKey">API Key:</label>
+      <input type="password" id="apiKey" placeholder="cqt_..." />
+      <div class="hint">Get your API key at <a href="https://goldrush.dev" target="_blank">goldrush.dev</a></div>
+    </div>
+
+    <button onclick="saveSettings()">Save Settings</button>
+    <button class="secondary" onclick="clearSettings()">Clear Key</button>
+
+    <div class="divider"></div>
+
+    <div class="form-group">
+      <h3 style="margin-top: 0; font-size: 14px; color: #333;">Available Functions</h3>
+      <div class="hint">
+        <strong>Balances:</strong> <span class="code">=GR_BALANCES("eth-mainnet", "0x...")</span><br/>
+        <strong>Transactions:</strong> <span class="code">=GR_TRANSACTIONS("eth-mainnet", "0x...")</span><br/>
+        <strong>Portfolio:</strong> <span class="code">=GR_PORTFOLIO("eth-mainnet", "0x...")</span><br/>
+        <strong>Transfers:</strong> <span class="code">=GR_TRANSFERS("eth-mainnet", "0x...", "0xToken")</span><br/>
+        <strong>NFTs:</strong> <span class="code">=GR_NFTS("eth-mainnet", "0x...")</span><br/>
+        <strong>Price:</strong> <span class="code">=GR_PRICE("eth-mainnet", "0x...", "2026-01-01", "2026-01-31")</span><br/>
+        <strong>Approvals:</strong> <span class="code">=GR_APPROVALS("eth-mainnet", "0x...")</span><br/>
+        <strong>Chains:</strong> <span class="code">=GR_CHAINS()</span><br/>
+      </div>
+    </div>
+
+    <div class="info">
+      Info: All functions return 2D arrays that spill into your worksheet. Common chains: eth-mainnet, matic-mainnet, arbitrum-mainnet, base-mainnet, optimism-mainnet.
+    </div>
+  </div>
+</body>
+</html>

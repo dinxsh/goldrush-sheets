@@ -1,0 +1,202 @@
+{
+  "functions": [
+    {
+      "id": "GR_BALANCES",
+      "name": "GR_BALANCES",
+      "description": "Fetch current token balances for a wallet",
+      "helpUrl": "https://docs.goldrush.dev/sheets#gr_balances",
+      "result": {
+        "type": "matrix",
+        "dimensionality": "matrix"
+      },
+      "parameters": [
+        {
+          "name": "chain",
+          "description": "Chain name (eth-mainnet, matic-mainnet, etc.)",
+          "type": "string"
+        },
+        {
+          "name": "address",
+          "description": "Wallet address",
+          "type": "string"
+        },
+        {
+          "name": "quote_currency",
+          "description": "Quote currency (USD, default)",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "GR_TRANSACTIONS",
+      "name": "GR_TRANSACTIONS",
+      "description": "Fetch transaction history for a wallet",
+      "helpUrl": "https://docs.goldrush.dev/sheets#gr_transactions",
+      "result": {
+        "type": "matrix",
+        "dimensionality": "matrix"
+      },
+      "parameters": [
+        {
+          "name": "chain",
+          "description": "Chain name",
+          "type": "string"
+        },
+        {
+          "name": "address",
+          "description": "Wallet address",
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "description": "Page number (0-indexed, default 0)",
+          "type": "number",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "GR_PORTFOLIO",
+      "name": "GR_PORTFOLIO",
+      "description": "Fetch historical portfolio value",
+      "helpUrl": "https://docs.goldrush.dev/sheets#gr_portfolio",
+      "result": {
+        "type": "matrix",
+        "dimensionality": "matrix"
+      },
+      "parameters": [
+        {
+          "name": "chain",
+          "description": "Chain name",
+          "type": "string"
+        },
+        {
+          "name": "address",
+          "description": "Wallet address",
+          "type": "string"
+        },
+        {
+          "name": "days",
+          "description": "Days back (default 30)",
+          "type": "number",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "GR_TRANSFERS",
+      "name": "GR_TRANSFERS",
+      "description": "Fetch transfer history for a token",
+      "helpUrl": "https://docs.goldrush.dev/sheets#gr_transfers",
+      "result": {
+        "type": "matrix",
+        "dimensionality": "matrix"
+      },
+      "parameters": [
+        {
+          "name": "chain",
+          "description": "Chain name",
+          "type": "string"
+        },
+        {
+          "name": "address",
+          "description": "Wallet address",
+          "type": "string"
+        },
+        {
+          "name": "token_address",
+          "description": "Token contract address",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "GR_NFTS",
+      "name": "GR_NFTS",
+      "description": "Fetch NFT holdings",
+      "helpUrl": "https://docs.goldrush.dev/sheets#gr_nfts",
+      "result": {
+        "type": "matrix",
+        "dimensionality": "matrix"
+      },
+      "parameters": [
+        {
+          "name": "chain",
+          "description": "Chain name",
+          "type": "string"
+        },
+        {
+          "name": "address",
+          "description": "Wallet address",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "GR_PRICE",
+      "name": "GR_PRICE",
+      "description": "Fetch historical token prices",
+      "helpUrl": "https://docs.goldrush.dev/sheets#gr_price",
+      "result": {
+        "type": "matrix",
+        "dimensionality": "matrix"
+      },
+      "parameters": [
+        {
+          "name": "chain",
+          "description": "Chain name",
+          "type": "string"
+        },
+        {
+          "name": "token_address",
+          "description": "Token contract address",
+          "type": "string"
+        },
+        {
+          "name": "from_date",
+          "description": "Start date (YYYY-MM-DD)",
+          "type": "string"
+        },
+        {
+          "name": "to_date",
+          "description": "End date (YYYY-MM-DD)",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "GR_APPROVALS",
+      "name": "GR_APPROVALS",
+      "description": "Fetch token and NFT approvals",
+      "helpUrl": "https://docs.goldrush.dev/sheets#gr_approvals",
+      "result": {
+        "type": "matrix",
+        "dimensionality": "matrix"
+      },
+      "parameters": [
+        {
+          "name": "chain",
+          "description": "Chain name",
+          "type": "string"
+        },
+        {
+          "name": "address",
+          "description": "Wallet address",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "GR_CHAINS",
+      "name": "GR_CHAINS",
+      "description": "Get all supported chains",
+      "helpUrl": "https://docs.goldrush.dev/sheets#gr_chains",
+      "result": {
+        "type": "matrix",
+        "dimensionality": "matrix"
+      },
+      "parameters": []
+    }
+  ]
+}
